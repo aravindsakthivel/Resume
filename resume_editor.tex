@@ -1,0 +1,211 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, 
+label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Aravindan S} \\[6pt]
+    \large 7358412463 $|$
+    \href{mailto:aravind.r.sakthi@gmail.com}{aravind.r.sakthi@gmail.com} $|$ 
+    \href{https://linkedin.com/in/aravindansakthivel}{Linkedin} $|$ 
+    \href{https://github.com/aravindsakthivel}{Github}
+\end{center}
+
+
+
+%-----------Objective-----------
+\section{   Objective}
+  \resumeSubHeadingListStart
+    \item Backend engineer specializing in scalable distributed systems, real-time communication, and high-concurrency architectures, with a focus on performance, reliability, and efficient system design.
+  \resumeSubHeadingListEnd  
+
+%-----------EXPERIENCE-----------
+\section{   Experience}
+  \resumeSubHeadingListStart
+
+\resumeSubheading
+  {MPL}{Bangalore, KA}
+  {SDE - II}{June 2023 -- Present}
+  \resumeItemListStart
+
+\resumeItem{Re-architected real-time communication using a \textbf{relay server architecture} to overcome Redis Pub/Sub fan-out and socket scaling limits, enabling horizontal scaling while reducing costs and improving latency and match stability.}
+
+\resumeItem{Engineered a \textbf{server-authoritative architecture} for Brick Blaster by offloading physics simulation to a .NET service via RPC, and used latency histograms to identify and resolve gameplay consistency and reducing infrastructure costs.}
+
+
+\resumeItem{Built a centralized \textbf{JSON Schema registry} and standardized payload contracts across services, reducing integration errors and ensuring consistent data exchange across multiple services.}
+
+
+\resumeItem{Implemented distributed tracing, metrics (counters and latency histograms), and alerting to monitor latency, throughput, and errors, enabling faster root-cause analysis and improving system reliability.}
+
+\resumeItem{Collaborated with engineering teams to debug cross-service issues and standardize payload schemas, while \textbf{architecting multiple game backends} and optimizing event handling for performance and scalability.}
+
+\resumeItem{Designed local development environments using \textbf{dev containers} with mocked dependencies (Redis, Kafka, Zookeeper), and \textbf{partnered with DevOps to enable remote access via Rathole}, improving development efficiency and reducing reliance on shared QA environments.}
+
+\resumeItem{Improved Redis efficiency by replacing full-key data fetches with \textbf{RedisJSON-based} access patterns, and built a reusable library wrapper adopted across services, reducing memory usage and improving performance.}
+
+  \resumeItemListEnd
+
+  \resumeSubSubheading
+    {SDE - I}{June 2021 -- 2023}
+    \resumeItemListStart
+\resumeItem{Scaled real-time multiplayer systems to handle \textbf{$\sim$5M concurrent events} on Node.js with Redis, including backend infrastructure for Crash supporting \textbf{1,000+ players in a single room} with low-latency performance.}
+
+\resumeItem{Designed and developed \textbf{reusable backend libraries} to standardize socket server setup and service initialization, reducing boilerplate and accelerating development across services.}
+
+    \resumeItemListEnd
+
+\resumeSubheading
+  {Masai School}{Bangalore, KA}
+  {Instructional Associate | MERN Developer}{Sep 2020 -- June 2021}
+  \resumeItemListStart
+
+  \resumeItem{Developed a \textbf{web-based quiz platform} for interview preparation, supporting topic-based practice}
+
+  \resumeItem{Built an automated \textbf{cross-workspace Slack integration} to replicate messages across multiple channels.}
+
+
+  \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+      
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+    \resumeProjectHeading
+          {\textbf{Documentation Dashboard} $|$ \emph{NextJs, Express, 
+Elastic Search, Keycloak}}{}
+          \resumeItemListStart
+\resumeItem{Built a dashboard to document APIs and socket events with efficient search and storage using Elasticsearch and S3, and integrated Keycloak for secure authentication and authorization.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+
+
+%-----------PROGRAMMING SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.1in, label={}]
+    \small{\item{
+      \textbf{Languages}: \quad Typescript, JavaScript, HTML/CSS, Go (Beginner) \\[3pt]
+      \textbf{Libraries}: \quad Express, Socket.IO, Elasticsearch, PostgreSQL, MongoDB, Redis, Kafka, gRPC,     GraphQL, React, Next.js \\[3pt]
+      \textbf{Developer Tools}: \quad Git, Docker, VS Code, AWS, Claude Code, Lens
+    }}
+ \end{itemize}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Masai School}{Bangalore, KA}
+      {Full stack development}{March 2020 -- August 2020}
+    \resumeSubheading
+      {Apollo priyadarshanam institute of technology }{Kancheepuram, TN}
+      {Civil engineering}{June 2013 -- May 2017}
+  \resumeSubHeadingListEnd
+
+%-------------------------------------------
+\end{document}
